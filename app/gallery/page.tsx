@@ -7,6 +7,7 @@ import { PHOTOS } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Gallery | Prestige Cheshire Detailing",
+  alternates: { canonical: "/gallery" },
   description: "Customer cars after machine polishing and Gyeon ceramic coatings, across Cheshire, the North West and North Wales.",
 };
 

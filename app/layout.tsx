@@ -7,10 +7,12 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prestigecheshiredetailing.com"),
+  alternates: { canonical: "/" },
   title: "Prestige Cheshire Detailing | Machine polishing & Gyeon ceramic coatings",
   description:
     "Mobile detailing across Cheshire, the North West and North Wales: machine polishing to remove fine scratches and Gyeon ceramic coatings for cars, vans and motorbikes. We bring our own water. Appointment only.",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  robots: { index: true, follow: true },
   icons: { icon: "/mark.svg" },
 };
 
