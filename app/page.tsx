@@ -22,6 +22,39 @@ const CARS = [
 ];
 
 
+const BASE_URL = "https://prestigecheshiredetailing.com";
+
+// Business details for search engines. Only facts shown on this page: no address
+// (mobile, service-area business), no opening hours, prices or ratings.
+const BUSINESS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "@id": `${BASE_URL}/#business`,
+  name: SITE.name,
+  description:
+    "Mobile car detailing: machine polishing to remove fine scratches and marring, and Gyeon ceramic coatings, for cars, vans and motorbikes. Fully mobile with our own water, by appointment.",
+  url: `${BASE_URL}/`,
+  telephone: "+447791543486",
+  email: SITE.email,
+  image: `${BASE_URL}/img/aston-bonnet.webp`,
+  logo: `${BASE_URL}/mark.svg`,
+  sameAs: [SITE.facebook, SITE.instagram],
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Cheshire" },
+    { "@type": "AdministrativeArea", name: "North West England" },
+    { "@type": "AdministrativeArea", name: "North Wales" },
+    ...SITE.towns.map((t) => ({ "@type": "City", name: t })),
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Detailing services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Machine polishing", description: "Paint correction by machine to remove fine scratches and swirling." } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gyeon ceramic coatings", description: "A hard, glossy layer of protection over the corrected paint." } },
+    ],
+  },
+};
+
 const STATEMENT =
   "Over time, most washing leaves fine scratches in the paint. In sunlight they scatter the light so the colour looks flat. We polish them out by machine, then lock the finish in with a Gyeon ceramic coating.";
 
@@ -32,6 +65,7 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS_JSON_LD).replace(/</g, "\\u003c") }} />
         {/* HERO */}
         <link rel="preload" as="image" href="/img/beads-sm.webp" media="(max-width: 820px)" fetchPriority="high" />
         <link rel="preload" as="image" href="/img/beads.webp" media="(min-width: 821px)" fetchPriority="high" />

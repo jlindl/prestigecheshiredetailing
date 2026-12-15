@@ -9,9 +9,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 export const metadata: Metadata = {
   metadataBase: new URL("https://prestigecheshiredetailing.com"),
   alternates: { canonical: "/" },
-  title: "Prestige Cheshire Detailing | Machine polishing & Gyeon ceramic coatings",
+  title: "Mobile Car Detailing Cheshire | Prestige Cheshire Detailing",
   description:
-    "Mobile detailing across Cheshire, the North West and North Wales: machine polishing to remove fine scratches and Gyeon ceramic coatings for cars, vans and motorbikes. We bring our own water. Appointment only.",
+    "Mobile car detailing in Cheshire, from Chester and Crewe to Macclesfield and Wilmslow: machine polishing and Gyeon ceramic coatings. We bring our own water.",
   robots: { index: true, follow: true },
   icons: { icon: "/mark.svg" },
 };
